@@ -1,0 +1,35 @@
+// This file is part of FMCA, the Fast Multiresolution Covariance Analysis
+// package.
+//
+// Copyright (c) 2026, Michael Multerer
+//
+// All rights reserved.
+//
+// This source code is subject to the GNU Affero General Public License v3.0
+// license and without any warranty, see <https://github.com/muchip/FMCA>
+// for further information.
+//
+#ifndef FMCA_HPTREE_MODULE_
+#define FMCA_HPTREE_MODULE_
+
+/**
+ *  \ingroup Modules
+ *  \defgroup hPTree hPTree
+ *  \brief The hPTree module collects all the functionality for creating
+ *         data adapted hPTrees
+ *
+ **/
+#include <Eigen/Dense>
+#include <Eigen/QR>
+#include <Eigen/SVD>
+
+#include "Clustering"
+
+#include "src/util/ForwardDeclarations.h"
+#include "src/util/Macros.h"
+#include "src/util/MultiIndexSet.h"
+#include "src/util/BinomialCoefficient.h"
+
+#include "src/Interpolator/evalPolynomials.h"
+
+#endif
