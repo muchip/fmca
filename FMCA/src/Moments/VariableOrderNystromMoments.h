@@ -29,11 +29,13 @@ class VariableOrderNystromMoments {
     const otherDerived &H2T = CT.derived();
     const Index level = H2T.level();
     Matrix retval(interp_[level].Xi().cols(), H2T.block_size());
+    const Vector inv_scale =
+        (H2T.bb().col(2).array().cwiseAbs() > 100 * FMCA_ZERO_TOLERANCE)
+            .select(1.0 / H2T.bb().col(2).array(), 0.0);
     for (auto i = 0; i < H2T.block_size(); ++i)
       retval.col(i) = interp_[level].evalPolynomials(
-          ((P_.col(H2T.indices()[i]) - H2T.bb().col(0)).array() /
-           H2T.bb().col(2).array())
-              .matrix());
+          inv_scale.asDiagonal() *
+          (P_.col(H2T.indices()[i]) - H2T.bb().col(0)));
     return retval;
   }
 

@@ -44,10 +44,12 @@ struct compute_variable_order_cluster_bases_impl {
         E.setZero();
         if (H2T.sons(i).block_size())
           for (auto j = 0; j < E.cols(); ++j)
-            E.col(j) = mom.interp().evalPolynomials(
-                inv_scale.asDiagonal() *
-                (Xi.col(j).cwiseProduct(H2T.sons(i).bb().col(2)) +
-                 (H2T.sons(i).bb().col(0) - H2T.bb().col(0))));
+            E.col(j) =
+                mom.interp(H2T.level())
+                    .evalPolynomials(
+                        inv_scale.asDiagonal() *
+                        (Xi_son.col(j).cwiseProduct(H2T.sons(i).bb().col(2)) +
+                         (H2T.sons(i).bb().col(0) - H2T.bb().col(0))));
         E = E * mom.interp(H2T.sons(i).level()).invV().transpose();
         H2T.Es().emplace_back(std::move(E));
       }
