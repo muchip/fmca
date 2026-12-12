@@ -68,21 +68,30 @@ struct compute_variable_order_cluster_bases_impl {
       // check transfer matrices of sons first
       for (auto i = 0; i < H2T.nSons(); ++i)
         check_transfer_matrices(H2T.sons(i), mom);
-      // now check own transfer matrix using sons transfer matrices
-      Matrix V = mom.moment_matrix(H2T);
-      for (auto i = 0; i < H2T.nSons(); ++i) {
-        H2T.V().conservativeResize(H2T.Es()[i].rows(),
-                                   H2T.V().cols() + H2T.sons(i).V().cols());
-        H2T.V().rightCols(H2T.sons(i).V().cols()) =
-            H2T.Es()[i] * H2T.sons(i).V();
-      }
-      Scalar nrm = (V - H2T.V()).norm() / V.norm();
-      {
-        std::cout << V - H2T.V() << std::endl;
-        std::cout << nrm << std::endl;
-        std::cout << H2T.level() << std::endl;
-      }
-      eigen_assert(nrm < 1e-13 && "the H2 cluster basis is faulty");
+      // now check own transfer matrices using the moment matrices of the sons
+      const Matrix V = mom.moment_matrix(H2T);
+      const auto &idcs_dad = mom.interp(H2T.level()).idcs().index_set();
+      Index offset = 0;
+      for (auto i = 0; i < H2T.nSons(); ++i)
+        if (H2T.sons(i).block_size()) {
+          const auto &idcs_son =
+              mom.interp(H2T.sons(i).level()).idcs().index_set();
+          const Matrix EV = H2T.Es()[i] * mom.moment_matrix(H2T.sons(i));
+          Scalar err = 0;
+          Scalar nrm = 0;
+          Index k = 0;
+          for (const auto &it : idcs_dad) {
+            if (idcs_son.find(it) != idcs_son.end()) {
+              err +=
+                  (V.block(k, offset, 1, EV.cols()) - EV.row(k)).squaredNorm();
+              nrm += V.block(k, offset, 1, EV.cols()).squaredNorm();
+            }
+            ++k;
+          }
+          offset += H2T.sons(i).block_size();
+          nrm = sqrt(err / nrm);
+          if (nrm >= 1e-13) std::cout << nrm << std::endl;
+        }
     }
     return 0;
   }

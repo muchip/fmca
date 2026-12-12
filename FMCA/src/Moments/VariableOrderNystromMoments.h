@@ -39,12 +39,10 @@ class VariableOrderNystromMoments {
     return retval;
   }
 
-  Index polynomial_degree(const Index level = 0) const {
+  Index polynomial_degree(const Index level) const {
     return polynomial_degrees_[level];
   }
-  const Interpolator &interp(const Index level = 0) const {
-    return interp_[level];
-  }
+  const Interpolator &interp(const Index level) const { return interp_[level]; }
   const Matrix &P() const { return P_; }
 
  private:
