@@ -40,7 +40,7 @@ template <typename ClusterTreeType>
 class VariableOrderH2ClusterTree
     : public H2ClusterTreeBase<VariableOrderH2ClusterTree<ClusterTreeType>> {
  public:
-  typedef typename internal::traits<VOH2ClusterTree>::Node Node;
+  typedef typename internal::traits<VariableOrderH2ClusterTree>::Node Node;
   typedef H2ClusterTreeBase<VariableOrderH2ClusterTree<ClusterTreeType>> Base;
   // make base class methods visible
   using Base::appendSons;
