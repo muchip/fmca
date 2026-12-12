@@ -35,12 +35,12 @@ struct compute_cluster_bases_impl {
       for (auto i = 0; i < H2T.nSons(); ++i) compute(H2T.sons(i), mom);
       // compute transfer matrices
       const Matrix &Xi = mom.interp().Xi();
+      const Vector inv_scale =
+          (H2T.bb().col(2).array().cwiseAbs() > 100 * FMCA_ZERO_TOLERANCE)
+              .select(1.0 / H2T.bb().col(2).array(), 0.0);
       for (auto i = 0; i < H2T.nSons(); ++i) {
         Matrix E(Xi.cols(), Xi.cols());
         E.setZero();
-        const Vector inv_scale =
-            (H2T.bb().col(2).array().cwiseAbs() > 100 * FMCA_ZERO_TOLERANCE)
-                .select(1.0 / H2T.bb().col(2).array(), 0.0);
         if (H2T.sons(i).block_size())
           for (auto j = 0; j < E.cols(); ++j)
             E.col(j) = mom.interp().evalPolynomials(
@@ -75,7 +75,7 @@ struct compute_cluster_bases_impl {
       }
       Scalar nrm = (V - H2T.V()).norm() / V.norm();
       if (nrm >= 1e-13) std::cout << nrm << std::endl;
-      //eigen_assert(nrm < 1e-13 && "the H2 cluster basis is faulty");
+      // eigen_assert(nrm < 1e-13 && "the H2 cluster basis is faulty");
     }
     return 0;
   }
