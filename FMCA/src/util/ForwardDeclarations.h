@@ -33,7 +33,15 @@ struct ClusterTreeInitializer;
 
 class ClusterTree;
 
+class KDTree;
+
+class UnitKDTree;
+
+class UnitBinaryTree;
+
 class MetisClusterTree;
+
+class SphereClusterTree;
 
 class MortonClusterTree;
 
@@ -60,6 +68,8 @@ template <typename Derived, typename ClusterComparison>
 struct HMatrix;
 
 struct ClusterTreeNode;
+
+struct SphereClusterTreeNode;
 
 struct SampletTreeNode;
 
