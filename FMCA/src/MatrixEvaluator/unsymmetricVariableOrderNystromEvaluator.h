@@ -46,11 +46,11 @@ struct unsymmetricVariableOrderNystromEvaluator {
                           const ClusterTreeBase<Derived> &TC,
                           Matrix *mat) const {
     const FMCA::Matrix &Xir = r_mom_.interp(TR.level()).Xi();
-    const FMCA::Matrix &Xic = c_mom_.interp(TR.level()).Xi();
-    Matrix XiX = Xir.cwiseProduct(TR.bb().col(2).replicate(1, Xi.cols())) +
-                 TR.bb().col(0).replicate(1, Xi.cols());
-    Matrix XiY = Xic.cwiseProduct(TC.bb().col(2).replicate(1, Xi.cols())) +
-                 TC.bb().col(0).replicate(1, Xi.cols());
+    const FMCA::Matrix &Xic = c_mom_.interp(TC.level()).Xi();
+    Matrix XiX = Xir.cwiseProduct(TR.bb().col(2).replicate(1, Xir.cols())) +
+                 TR.bb().col(0).replicate(1, Xir.cols());
+    Matrix XiY = Xic.cwiseProduct(TC.bb().col(2).replicate(1, Xic.cols())) +
+                 TC.bb().col(0).replicate(1, Xic.cols());
     mat->resize(XiX.cols(), XiY.cols());
     for (auto j = 0; j < mat->cols(); ++j)
       for (auto i = 0; i < mat->rows(); ++i)
@@ -73,6 +73,21 @@ struct unsymmetricVariableOrderNystromEvaluator {
         (*retval)(i, j) = kernel_(r_mom_.P().col(TR.indices()[i]),
                                   c_mom_.P().col(TC.indices()[j]));
     return;
+  }
+
+  /**
+   *  \brief provides the evaluaton of a matrix entry given
+   *         an index pair
+   **/
+  Scalar compute_entry(const Index i, const Index j) const {
+    return kernel_(r_mom_.P().col(i), c_mom_.P().col(j));
+  }
+
+  /**
+   *  \brief add an operator which makes it feel like a matrix
+   **/
+  Scalar operator()(const Index i, const Index j) const {
+    return compute_entry(i, j);
   }
 
   const Moments &r_mom_;
