@@ -55,43 +55,41 @@ class VariableOrderH2ClusterTree
   using Base::node;
   using Base::nSons;
   using Base::sons;
+  using Base::steal;
   using Base::V;
+
   //////////////////////////////////////////////////////////////////////////////
   // constructors
   //////////////////////////////////////////////////////////////////////////////
   VariableOrderH2ClusterTree() {}
+
   template <typename Moments, typename Derived>
   VariableOrderH2ClusterTree(const Moments &mom,
-                             const ClusterTreeBase<Derived> &ct) {
+                             ClusterTreeBase<Derived> &&other) {
     init(mom, ct);
+  }
+  template <typename Moments, typename... Ts>
+  VariableOrderH2ClusterTree(const Moments &mom, Index min_cluster_size,
+                             Ts &&...ts) {
+    init(mom, min_cluster_size, std::forward<Ts>(ts)...);
+  }
+  //////////////////////////////////////////////////////////////////////////////
+  template <typename Moments, typename... Ts>
+  void init(const Moments &mom, Index min_cluster_size, Ts &&...ts) {
+    // init cluster tree first
+    const Index mincsize = min_cluster_size > mom.interp().Xi().cols()
+                               ? min_cluster_size
+                               : mom.interp().Xi().cols();
+    ClusterTreeType::initializer::init(*this, mincsize,
+                                       std::forward<Ts>(ts)...);
+    internal::compute_variable_order_cluster_bases_impl::compute(*this, mom);
   }
   //////////////////////////////////////////////////////////////////////////////
   template <typename Moments, typename Derived>
-  void init(const Moments &mom, const ClusterTreeBase<Derived> &ct) {
-    std::vector<std::pair<const Derived *, VariableOrderH2ClusterTree *>> stack;
-    // first copy the cluster tree
-    stack.push_back(std::make_pair(std::addressof(ct.derived()), this));
-    while (stack.size()) {
-      // get current pair back from the stack
-      const Derived *src = stack.back().first;
-      VariableOrderH2ClusterTree *dest = stack.back().second;
-      stack.pop_back();
-      // copy the node
-      (*dest).node().bb_ = (*src).node().bb_;
-      (*dest).node().indices_ = (*src).derived().node().indices_;
-      (*dest).node().indices_begin_ = (*src).derived().node().indices_begin_;
-      (*dest).node().block_id_ = (*src).derived().node().block_id_;
-      (*dest).node().block_size_ = (*src).derived().node().block_size_;
-      // handle possible children by DFS
-      if (src->nSons()) {
-        dest->appendSons(src->nSons());
-        for (Index i = 0; i < src->nSons(); ++i)
-          stack.push_back(std::make_pair(std::addressof(src->sons(i)),
-                                         std::addressof(dest->sons(i))));
-      }
-    }
-    // init the cluster bases
+  void init(const Moments &mom, ClusterTreeBase<Derived> &&other) {
+    steal(other);
     internal::compute_variable_order_cluster_bases_impl::compute(*this, mom);
+    return;
   }
 };
 
