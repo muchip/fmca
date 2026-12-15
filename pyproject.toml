@@ -49,7 +49,7 @@ environment = { CMAKE_BUILD_PARALLEL_LEVEL = "4" }
 [[tool.cibuildwheel.overrides]]
 select = "*-macosx_arm64"
 inherit.environment = "append"
-environment = { MACOSX_DEPLOYMENT_TARGET = "14.0" }
+environment = { MACOSX_DEPLOYMENT_TARGET = "15.0" }
 
 [[tool.cibuildwheel.overrides]]
 select = "*-macosx_x86_64"
