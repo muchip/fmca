@@ -66,28 +66,12 @@ class VariableOrderH2ClusterTree
   template <typename Moments, typename Derived>
   VariableOrderH2ClusterTree(const Moments &mom,
                              ClusterTreeBase<Derived> &&other) {
-    init(mom, ct);
-  }
-  template <typename Moments, typename... Ts>
-  VariableOrderH2ClusterTree(const Moments &mom, Index min_cluster_size,
-                             Ts &&...ts) {
-    init(mom, min_cluster_size, std::forward<Ts>(ts)...);
-  }
-  //////////////////////////////////////////////////////////////////////////////
-  template <typename Moments, typename... Ts>
-  void init(const Moments &mom, Index min_cluster_size, Ts &&...ts) {
-    // init cluster tree first
-    const Index mincsize = min_cluster_size > mom.interp().Xi().cols()
-                               ? min_cluster_size
-                               : mom.interp().Xi().cols();
-    ClusterTreeType::initializer::init(*this, mincsize,
-                                       std::forward<Ts>(ts)...);
-    internal::compute_variable_order_cluster_bases_impl::compute(*this, mom);
+    init(mom, std::move(other));
   }
   //////////////////////////////////////////////////////////////////////////////
   template <typename Moments, typename Derived>
   void init(const Moments &mom, ClusterTreeBase<Derived> &&other) {
-    steal(other);
+    steal(std::move(other));
     internal::compute_variable_order_cluster_bases_impl::compute(*this, mom);
     return;
   }
