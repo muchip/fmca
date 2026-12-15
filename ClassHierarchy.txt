@@ -13,8 +13,22 @@
 TreeBase<Derived>
    <-- ClusterTreeBase<Derived>
       <-- ClusterTree
+      <-- KDTree
+      <-- MetisClusterTree
+      <-- MortonClusterTree
+      <-- RandomProjectionTree
+      <-- SphereClusterTree
+      <-- UnitBinaryTree
+      <-- UnitKDTree
       <-- H2ClusterTreeBase<Derived>
          <-- H2ClusterTree
+         <-- VariableOrderH2ClusterTree
       <-- SampletTreeBase<Derived>
+         <-- SampletTree
+         <-- GraphSampletTree
          <-- H2SampletTreeBase<Derived>
             <-- H2SampletTree
+   <-- HMatrixBase<Derived>
+      <-- HMatrix
+   <-- H2MatrixBase<Derived>
+      <-- H2Matrix
