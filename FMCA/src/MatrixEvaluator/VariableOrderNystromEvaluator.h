@@ -75,7 +75,7 @@ struct VariableOrderNystromEvaluator {
    *         an index pair
    **/
   Scalar compute_entry(const Index i, const Index j) const {
-    return kernel_(r_mom_.P().col(i), c_mom_.P().col(j));
+    return kernel_(mom_.P().col(i), mom_.P().col(j));
   }
 
   /**
