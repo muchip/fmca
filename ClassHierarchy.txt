@@ -28,6 +28,7 @@ TreeBase<Derived>
          <-- GraphSampletTree
          <-- H2SampletTreeBase<Derived>
             <-- H2SampletTree
+      <-- hpTreeBase<Derived>
    <-- HMatrixBase<Derived>
       <-- HMatrix
    <-- H2MatrixBase<Derived>

@@ -42,8 +42,8 @@ int main() {
         0.5 * FMCA::Matrix::Random(DIM, 2 * npts).array() + 0.5;
     const FMCA::Matrix Pc = 0.5 * FMCA::Matrix::Random(DIM, npts).array() + 0.5;
 
-    FMCA::ClusterTree rct(Pr, 2);
-    FMCA::ClusterTree cct(Pc, 2);
+    FMCA::KDTree rct(Pr, 2);
+    FMCA::KDTree cct(Pc, 2);
 
     FMCA::Index rmaxlevel = 0;
     for (const auto &node : rct)
@@ -76,7 +76,6 @@ int main() {
     hmat.statistics();
     {
       FMCA::Matrix X(npts, 10), Y1(2 * npts, 10), Y2(2 * npts, 10);
-      X.setZero();
       X.setZero();
       for (auto i = 0; i < 10; ++i) {
         FMCA::Index index = rand() % Pc.cols();
