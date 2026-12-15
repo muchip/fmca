@@ -56,6 +56,9 @@ template <typename ClusterTreeType>
 class H2ClusterTree;
 
 template <typename ClusterTreeType>
+class VariableOrderH2ClusterTree;
+
+template <typename ClusterTreeType>
 class H2SampletTree;
 
 template <typename Derived, typename ClusterComparison>

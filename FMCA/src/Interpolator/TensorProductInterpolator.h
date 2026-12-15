@@ -83,6 +83,9 @@ class TensorProductInterpolator {
   const Matrix &Xi() const { return TP_xi_; }
   const Matrix &invV() const { return V_; }
   const Matrix &V() const { return V_; }
+  const Index dim() const { return dim_; }
+  const Index deg() const { return deg_; }
+  const MultiIndexSet<TensorProduct> &idcs() const { return idcs_; }
 
  private:
   MultiIndexSet<TensorProduct> idcs_;

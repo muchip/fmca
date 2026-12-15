@@ -52,7 +52,8 @@ struct H2ClusterTreeBase : public ClusterTreeBase<Derived> {
   using Base::node;
   using Base::nSons;
   using Base::sons;
-
+  using Base::steal;
+  
   const Matrix &V() const { return node().V_; }
   Matrix &V() { return node().V_; }
 
