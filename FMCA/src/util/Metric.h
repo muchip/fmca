@@ -61,8 +61,8 @@ struct GeodesicSphere {
   template <typename Derived, typename otherDerived>
   static Scalar d(const MatrixBase<Derived> &x,
                   const MatrixBase<otherDerived> &y) {
-    const Scalar clamped_dot = std::min(1., std::max(-1., x.dot(y)));
-    return std::acos(clamped_dot);
+    // \|x-y\|_2=2sin(theta/2) \|x+y\|_2=2cos(theta/2)
+    return 2. * std::atan2((x - y).norm(), (x + y).norm());
   }
   template <typename Derived, typename otherDerived>
   static Scalar s(const MatrixBase<Derived> &x,
