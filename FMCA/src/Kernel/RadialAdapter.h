@@ -78,6 +78,23 @@ struct RadialAdapter<RF, Metric::Euclidean> {
   }
 };
 
+template <typename RF>
+struct RadialAdapter<RF, Metric::GeodesicCircle> {
+  typedef RF RadialFunction;
+  typedef Metric::GeodesicCircle MetricType;
+
+  static constexpr int cpd_order = RF::cpd_order;
+  static constexpr bool has_dpsi = RF::has_dpsi;
+  static constexpr bool has_d2psi = RF::has_d2psi;
+
+  template <typename Derived, typename otherDerived>
+  static Scalar evaluate(const MatrixBase<Derived> &x,
+                         const MatrixBase<otherDerived> &y, Scalar l,
+                         Scalar c) {
+    return RF::psi(Metric::GeodesicCircle::s(x, y), l, c);
+  }
+};
+
 /**
  *  \brief gradient specialization: d/dx_D psi(s) = 2 psi'(s) (x_D - y_D)
  *         is not radial in s, so the adapter computes the chain-rule

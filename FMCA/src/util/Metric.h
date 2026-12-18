@@ -72,6 +72,26 @@ struct GeodesicSphere {
   }
 };
 
+/**
+ *  \brief geodesic distance on the unit circle in terms of the angle,
+ *         i.e., for parameters x,y from an interval of length 2pi it is
+ *         d(x,y) = min(|x-y|, 2pi-|x-y|) = acos(cos(x-y)), s(x,y)=d(x,y)^2.
+ **/
+struct GeodesicCircle {
+  template <typename Derived, typename otherDerived>
+  static Scalar d(const MatrixBase<Derived> &x,
+                  const MatrixBase<otherDerived> &y) {
+    const Scalar r = std::abs(x(0) - y(0));
+    return r < FMCA_PI ? r : 2. * FMCA_PI - r;
+  }
+  template <typename Derived, typename otherDerived>
+  static Scalar s(const MatrixBase<Derived> &x,
+                  const MatrixBase<otherDerived> &y) {
+    const Scalar dist = d(x, y);
+    return dist * dist;
+  }
+};
+
 }  // namespace Metric
 }  // namespace FMCA
 

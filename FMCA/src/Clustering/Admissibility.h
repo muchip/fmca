@@ -213,5 +213,32 @@ struct CompareClusterTimePeriodic {
       return LowRank;
   }
 };
+
+struct CompareClusterCircle {
+  template <typename Derived, typename otherDerived>
+  static Admissibility compare(const ClusterTreeBase<Derived> &cluster1,
+                               const ClusterTreeBase<otherDerived> &cluster2,
+                               Scalar eta) {
+    const Scalar a1 = cluster1.bb()(0, 0);
+    const Scalar b1 = cluster1.bb()(0, 1);
+    const Scalar a2 = cluster2.bb()(0, 0);
+    const Scalar b2 = cluster2.bb()(0, 1);
+    // gap between the intervals within the parameter domain
+    const Scalar direct = std::max(Scalar(0.), std::max(a1 - b2, a2 - b1));
+    // gap between the intervals across the wrap around
+    const Scalar wrap = std::max(
+        Scalar(0.), 2. * FMCA_PI - (std::max(b1, b2) - std::min(a1, a2)));
+    const Scalar dist = std::min(direct, wrap);
+    const Scalar radius = 0.5 * std::max(b1 - a1, b2 - a2);
+    if (radius > eta * dist) {
+      if (!cluster1.nSons() || !cluster2.nSons())
+        return Dense;
+      else
+        return Refine;
+    } else
+      return LowRank;
+  }
+};
+
 }  // namespace FMCA
 #endif
